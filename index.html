@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ozas Pharmacy · Banda | Medicine stock demo</title>
+<meta name="description" content="Explore the sample weekly medicine list, pharmacist information and store licences for a fictional pharmacy in Banda. Available in English and Hindi.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#e9f4ff">
+<meta property="og:title" content="ozas Pharmacy · Banda | Website demo">
+<meta property="og:description" content="Try a bilingual medicine search, view a sample weekly stock list and see the pharmacy counter QR code.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ozas-pharmacy-banda-demo.immenseforum256.chatgpt.site/assets/share-blue.jpg">
+<meta property="og:url" content="https://ozas-pharmacy-banda-demo.immenseforum256.chatgpt.site/">
+<link rel="icon" href="assets/ozas-blue.svg" type="image/svg+xml">
+<link rel="preload" href="assets/Manrope_700Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/Fraunces_400Regular_Italic.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="stock.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body id="home">
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+<defs>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5.1-6 10.5-7.6 11.8a.65.65 0 0 1-.8 0C10 20.5 4 15.1 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+<symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><path d="M12 6.8v5.6l3.4 2"/></symbol>
+<symbol id="search-icon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></symbol>
+<symbol id="qr" viewBox="0 0 24 24"><rect x="3" y="3" width="6" height="6" rx="1.1"/><rect x="15" y="3" width="6" height="6" rx="1.1"/><rect x="3" y="15" width="6" height="6" rx="1.1"/><path d="M15 15h2v2h-2zM21 14v2m-1 5h1v-1m-7 1h2M12 4v1.8M3 12h1.9M9 12h3v4m0 3v1M16.5 12h3.2"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5C6.5 8 6.5 16 12 21.5M12 2.5C17.5 8 17.5 16 12 21.5"/></symbol>
+<symbol id="menu-icon" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M3 9.5h18M7.5 2.5v4m9-4v4m-8 8.5 2.1 2.1 4.7-4.8"/></symbol>
+<symbol id="stock-list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5" stroke-width="2.35"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+<symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M16 5c0-1.1-.9-2-2-2H5a2 2 0 0 0-2 2v9c0 1.1.9 2 2 2"/></symbol>
+<symbol id="print-icon" viewBox="0 0 24 24"><rect x="6" y="14" width="12" height="7" rx="1"/><path d="M6 17H4c-1 0-2-1-2-2v-5c0-1 1-2 2-2h16c1 0 2 1 2 2v5c0 1-1 2-2 2h-2M6 8V3h12v5M17 11h1"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M12 16.3v-5M12 7.8v.1"/></symbol>
+<symbol id="store" viewBox="0 0 24 24"><path d="M4 11v10h16V11M2 8l2-5h16l2 5M2 8c0 5.1 6.65 5.1 6.65 0L9.9 3M8.65 8c0 5.1 6.7 5.1 6.7 0L14.1 3M15.35 8C15.35 13.1 22 13.1 22 8M9 21v-5.5h6V21"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+</defs></svg>
+<a class="skip" href="#stock" data-hi="दवा सूची देखें">Skip to medicine stock</a>
+<header class="header">
+<div class="wrap bar">
+  <a class="brand" href="#home" aria-label="ozas Pharmacy"><img src="assets/ozas-blue.svg" width="40" height="40" alt=""><span>ozas<span> Pharmacy</span></span></a>
+  <span class="demo-tag" data-hi="डेमो">Demo</span>
+  <nav id="navigation" aria-label="Main" data-label-hi="मुख्य मेन्यू">
+    <a href="#home" aria-current="location" data-hi="होम">Home</a>
+    <a href="#delivery" data-hi="डिलीवरी">Delivery</a>
+    <a href="#stock" data-hi="दवा सूची">Medicine stock</a>
+    <a href="#pharmacy" data-hi="हमारी फ़ार्मेसी">Our pharmacy</a>
+    <a href="#faqs" data-hi="सवाल-जवाब">FAQs</a>
+  </nav>
+  <div class="head-actions">
+    <button class="lang" id="language" title="Switch language"><svg class="i"><use href="#globe"/></svg><span lang="hi">हिन्दी</span></button>
+    <button class="button qr-btn" data-qr aria-label="Store QR code" data-label-hi="स्टोर का क्यूआर कोड"><svg class="i"><use href="#qr"/></svg><span data-hi="स्टोर QR">Store QR</span></button>
+    <button id="menu" class="icon-btn" aria-controls="navigation" aria-expanded="false" aria-label="Menu" data-label-hi="मेन्यू"><svg class="i"><use href="#menu-icon"/></svg></button>
+  </div>
+</div>
+</header>
+<main>
+<section class="hero" aria-labelledby="title">
+  <div class="hero-picture"><picture><source media="(max-width: 640px)" srcset="assets/hero-small.webp"><img src="assets/hero.webp" fetchpriority="high" width="1536" height="1024" alt=""></picture></div>
+  <div class="wrap hero-inner"><div class="hero-text">
+    <div class="store-line"><span><svg class="i"><use href="#pin"/></svg><span data-hi="सिविल लाइन्स, बाँदा">Civil Lines, Banda</span></span><span><svg class="i"><use href="#time"/></svg><span data-hi="रोज़ सुबह 8 से रात 10 बजे">8 AM – 10 PM daily</span></span></div>
+    <h1 id="title"><span data-hi="अपनी दवा">Find medicines</span><br><em><span data-hi="खोजें">in stock.</span><svg class="swash" viewBox="0 0 250 18" preserveAspectRatio="none" aria-hidden="true"><path d="M1.7 11.2C61 1.1 157.6-4.7 245 8.8c5 1 4.4 5 .5 4.5C164.7 6.5 85.1 6.8 6.7 17c-4.5.5-8.8-4.7-5-5.8Z"/></svg></em></h1>
+    <p class="intro" data-hi="दुकान आने से पहले इस हफ़्ते की दवा सूची देखें।">Check our weekly stock list before you visit the store.</p>
+    <div class="finder">
+      <form id="find" role="search" autocomplete="off">
+        <label for="query" class="sr" data-hi="दवा, ब्रांड या साल्ट खोजें">Search by medicine, brand or salt</label>
+        <svg class="i glass"><use href="#search-icon"/></svg>
+        <input type="search" id="query" name="q" placeholder="Search by medicine, brand or salt" data-ph-hi="दवा, ब्रांड या साल्ट खोजें" maxlength="80" enterkeyhint="search" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions">
+        <button type="submit" class="button" data-hi="खोजें">Search</button>
+      </form>
+      <div id="suggestions" role="listbox" aria-label="Suggested medicines" data-label-hi="मिलती-जुलती दवाएँ" hidden></div>
+    </div>
+    <div class="popular"><span data-hi="लोकप्रिय">Popular</span><button data-term="Paracetamol" data-hi="पैरासिटामोल">Paracetamol</button><button data-term="Cetirizine" data-hi="सिट्रीज़ीन">Cetirizine</button><button data-term="Vitamin C" data-hi="विटामिन सी">Vitamin C</button></div>
+  </div></div>
+</section>
+<section id="delivery" aria-labelledby="delivery-title">
+  <div class="delivery-band">
+    <div class="wrap delivery-line">
+      <svg class="scooter" viewBox="0 0 132 84" fill="none" aria-hidden="true">
+        <ellipse cx="72" cy="77" rx="57" ry="3.1" fill="#022565" opacity=".45"/>
+        <g stroke="#89d5ff" stroke-width="2.7" stroke-linecap="round">
+          <path d="M2 26h13M9 33h6M6 49h11M15 56h4"/>
+        </g>
+        <g fill="#092756" stroke="#092756" stroke-width="3">
+          <circle cx="39" cy="65" r="11"/><circle cx="105" cy="65" r="11"/>
+        </g>
+        <g fill="#b4dcff" stroke="#559dec" stroke-width="2.3">
+          <circle cx="39" cy="65" r="6.3"/><circle cx="105" cy="65" r="6.3"/>
+        </g>
+        <path d="m93 40 12 25" stroke="#c4e4ff" stroke-width="4.6" stroke-linecap="round"/>
+        <path d="M89 56c3-15 24-15 32-2 1 2 0 4-2 4l-28 2c-2 0-3-2-2-4Z" fill="#f7fbff"/>
+        <path d="M86 24c9 19 7 28-7 32H66l-4-15H41c-12 0-20 9-20 20 0 2 2 3 4 3h50c21 0 29-16 22-31l-5-10Z" fill="#edf7ff"/>
+        <path d="M26 58c2-7 7-12 16-12h7c9 0 14 6 14 13z" fill="#70c5fd"/>
+        <path d="M22 55h5" stroke="#ff975a" stroke-width="5" stroke-linecap="round"/>
+        <rect x="31" y="63" width="26" height="6" rx="3" fill="#538ed7"/>
+        <path d="M41 36h24a5 5 0 0 1 5 5v2H39z" fill="#0a295a"/>
+        <path d="m94 25-7-13" stroke="#c2e6ff" stroke-width="2.5"/>
+        <circle cx="86" cy="11" r="4" fill="#fff"/>
+        <path d="m86 22 13-4c4-1 4 13 0 12l-13-2Z" fill="#deefff"/>
+        <ellipse cx="101" cy="24" rx="3.4" ry="6.3" fill="#ffd780"/>
+        <path d="M89 25H78" stroke="#0c2b5b" stroke-width="4.5" stroke-linecap="round"/>
+        <rect x="22" y="8" width="35" height="32" rx="5.5" fill="#fff"/>
+        <path d="M22 14a6 6 0 0 1 6-6h23a6 6 0 0 1 6 6Z" fill="#abdfff"/>
+        <path d="M39.5 20v12m-6-6h12" stroke="#1064ce" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <div class="delivery-message">
+        <h2 id="delivery-title" data-hi="होम डिलीवरी उपलब्ध है">Home delivery available</h2>
+        <p><span id="base-charge"></span><span class="delivery-dot" aria-hidden="true"> · </span><strong id="free-from"></strong></p>
+      </div>
+      <button type="button" class="button fee-toggle" id="fee-toggle" aria-expanded="false" aria-controls="fee-panel">
+        <svg class="i" aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h.1m3.9 0h.1m3.9 0h.1M8 16h.1m3.9 0h.1m3.9 0h.1" stroke-width="2.1"/></svg>
+        <span id="fee-toggle-label">Calculate total</span>
+      </button>
+    </div>
+  </div>
+  <div id="fee-panel" hidden>
+    <div class="wrap estimate">
+      <div class="estimate-entry">
+        <label for="subtotal" data-hi="डिलीवरी से पहले बिल की राशि">Order amount before delivery</label>
+        <div class="amount-control">
+          <span aria-hidden="true">₹</span>
+          <input id="subtotal" type="text" inputmode="decimal" maxlength="18" placeholder="0.00" autocomplete="off" aria-describedby="amount-error">
+          <button class="icon-btn" id="erase-amount" type="button" aria-label="Clear amount" data-label-hi="राशि हटाएँ" hidden><svg class="i" aria-hidden="true"><use href="#close"/></svg></button>
+        </div>
+        <p id="amount-error" role="alert" hidden></p>
+      </div>
+      <div class="estimate-output" role="status" aria-live="polite" aria-atomic="true">
+        <div><span data-hi="डिलीवरी शुल्क">Delivery fee</span><strong id="calculated-fee">—</strong></div>
+        <div><span data-hi="अनुमानित कुल राशि">Estimated total</span><strong id="calculated-total">—</strong></div>
+      </div>
+      <p class="estimate-caption"><svg class="i" aria-hidden="true"><use href="#info"/></svg><span data-hi="यह डेमो सिर्फ़ शुल्क दिखाता है। यहाँ ऑर्डर नहीं लिए जाते।">This demo estimates charges only. No orders are taken.</span></p>
+    </div>
+  </div>
+</section>
+<section id="categories" class="wrap categories" aria-labelledby="browse-title">
+  <div class="row">
+    <h2 id="browse-title" data-hi="श्रेणी से खोजें">Browse by category</h2>
+    <a href="#stock" class="link all-stock" data-all><svg class="i"><use href="#stock-list"/></svg><span data-hi="पूरी सूची">View all stock</span></a>
+  </div>
+  <div class="category-list" id="category-list"></div>
+</section>
+<section class="stock wrap" id="stock" aria-labelledby="stock-title">
+  <div class="row stock-heading">
+    <div><h2 id="stock-title" data-hi="साप्ताहिक दवा सूची">Weekly medicine stock</h2>
+      <p class="date"><svg class="i"><use href="#calendar"/></svg><span data-hi="नमूना सूची">Sample inventory</span><span class="dot-split">·</span><time datetime="2026-12-26" data-hi="अपडेट 26 दिसम्बर 2026">Updated 26 Dec 2026</time></p>
+    </div>
+    <button type="button" class="button light" id="csv"><svg class="i"><use href="#download"/></svg><span data-hi="CSV डाउनलोड करें">Download CSV</span></button>
+  </div>
+  <div class="tools">
+    <label class="control filter-query"><svg class="i"><use href="#search-icon"/></svg><span class="sr" data-hi="दवा सूची में खोजें">Search stock list</span><input type="search" id="stock-query" maxlength="80" autocomplete="off" placeholder="Search medicines" data-ph-hi="दवा का नाम खोजें"></label>
+    <label class="control"><span class="sr" data-hi="श्रेणी">Category</span><select id="filter"><option value="all" data-hi="सभी श्रेणियाँ">All categories</option></select><svg class="i"><use href="#down"/></svg></label>
+    <label class="control"><span class="sr" data-hi="उपलब्धता">Availability</span><select id="available">
+      <option value="all" data-hi="सभी स्थितियाँ">All availability</option><option value="yes" data-hi="उपलब्ध">In stock</option><option value="no" data-hi="उपलब्ध नहीं">Out of stock</option>
+    </select><svg class="i"><use href="#down"/></svg></label>
+  </div>
+  <div id="filter-state" class="row" hidden><span id="filter-caption"></span><button type="button" class="link" data-all><svg class="i"><use href="#close"/></svg><span data-hi="फ़िल्टर हटाएँ">Clear filters</span></button></div>
+  <div class="results">
+    <div class="columns column-head" aria-hidden="true">
+      <span data-hi="दवा और ब्रांड">Medicine &amp; brand</span><span data-hi="पैक का आकार">Pack size</span><span data-hi="स्टॉक">Availability</span>
+      <span data-hi="खरीद (PTR)">Purchase (PTR)</span><span data-hi="बिक्री (PTC)">Selling (PTC)</span>
+    </div>
+    <ul id="products" aria-label="Medicine stock" data-label-hi="दवा सूची"></ul>
+    <div class="empty" hidden id="no-match"><svg class="i"><use href="#search-icon"/></svg><h3 data-hi="कोई दवा नहीं मिली">No matching medicines</h3><p data-hi="नाम की स्पेलिंग जाँचें या दूसरी श्रेणी चुनें।">Check the spelling or choose another category.</p><button type="button" class="button light" data-all data-hi="पूरी सूची देखें">View all stock</button></div>
+    <div class="row pagination"><p id="range" role="status"></p><div class="pages" id="pages"></div></div>
+  </div>
+  <p class="stock-note"><svg class="i"><use href="#info"/></svg><span data-hi="मात्रा और हर पैक की कीमतें सिर्फ़ उदाहरण हैं। दवा की जानकारी और निर्माता देखने के लिए पंक्ति चुनें।">Quantities and prices per pack are examples. Select a medicine to see its manufacturer and stock details.</span></p>
+</section>
+
+<section id="pharmacy" class="pharmacy" aria-labelledby="pharmacy-title">
+  <div class="wrap">
+    <div class="row"><h2 id="pharmacy-title" data-hi="हमारी फ़ार्मेसी">Our pharmacy</h2><span class="demo-tag" data-hi="नमूना विवरण">Sample details</span></div>
+    <div class="profile-grid">
+      <article>
+        <h3><svg class="i"><use href="#store"/></svg><span data-hi="ओजसफ़ार्मेसी">ozas Pharmacy</span></h3>
+        <dl class="record">
+          <div><dt data-hi="दुकान का पता">Licensed premises</dt><dd data-hi="दुकान डी–04, उदाहरण मार्केट, सिविल लाइन्स, बाँदा, उत्तर प्रदेश 210001">Shop D–04, Example Market, Civil Lines, Banda, Uttar Pradesh 210001</dd></div>
+          <div><dt data-hi="खुलने का समय">Store hours</dt><dd data-hi="हर दिन सुबह 8 बजे से रात 10 बजे तक">Every day, 8 AM – 10 PM</dd></div>
+          <div><dt data-hi="लाइसेंस धारक">Licence holder</dt><dd data-hi="विवेक वर्मा">Vivek Verma</dd></div>
+          <div><dt data-hi="खुदरा दवा लाइसेंस">Retail drug licences</dt><dd>DEMO-UP-20-0042<br>DEMO-UP-21-0042</dd></div>
+        </dl>
+      </article>
+      <article class="pharmacist">
+        <img src="assets/pharmacist.webp" loading="lazy" width="576" height="576" alt="Illustrative portrait of the fictional pharmacist" data-alt-hi="काल्पनिक फ़ार्मासिस्ट का चित्र">
+        <div><p class="role" data-hi="नियुक्त फ़ार्मासिस्ट">Appointed pharmacist</p>
+          <h3 data-hi="नेहा शर्मा">Neha Sharma</h3>
+          <dl class="pharm-record"><dt data-hi="पंजीकरण संख्या">Registration number</dt><dd>DEMO-UPPC-0108</dd></dl>
+          <p class="sample-portrait" data-hi="नमूना प्रोफ़ाइल और चित्र">Sample profile and portrait</p>
+        </div>
+      </article>
+    </div>
+    <div class="counter">
+      <button class="qr-image" data-qr aria-label="Enlarge store QR" data-label-hi="क्यूआर कोड बड़ा करें"><img src="assets/counter-qr.svg" alt="" width="90" height="90"></button>
+      <div><h3 data-hi="दुकान का क्यूआर कोड">Store counter QR</h3><p data-hi="फ़ोन पर दवा सूची खोलने के लिए स्कैन करें।">Scan to open the pharmacy website on your phone.</p><a class="address" href="https://ozas-pharmacy-banda-demo.immenseforum256.chatgpt.site/">ozas-pharmacy-banda-demo.<wbr>immenseforum256.<wbr>chatgpt.site</a></div>
+      <button class="button" data-qr><svg class="i"><use href="#qr"/></svg><span data-hi="क्यूआर देखें और प्रिंट करें">View &amp; print QR</span></button>
+    </div>
+  </div>
+</section>
+<section class="wrap faqs" id="faqs" aria-labelledby="faq-title">
+<h2 id="faq-title" data-hi="अक्सर पूछे गए सवाल">Frequently asked questions</h2>
+<div class="faq-list">
+  <details>
+    <summary><span data-hi="क्या यह असली मेडिकल स्टोर है?">Is this a real pharmacy?</span><svg class="i"><use href="#plus"/></svg></summary>
+    <p data-hi="यह एक डेमो वेबसाइट है। दुकान, पता, कर्मचारी, चित्र और पंजीकरण की जानकारी काल्पनिक हैं। दवाओं का स्टॉक और कीमतें केवल उदाहरण हैं। यहाँ कोई ऑर्डर नहीं लिया जाता।">This is a demo. The store, address, staff, portrait and registration details are fictional. Stock and prices are examples. This site does not take orders.</p>
+  </details>
+  <details>
+    <summary><span data-hi="दवा का स्टॉक कैसे देखें?">How do I check a medicine’s availability?</span><svg class="i"><use href="#plus"/></svg></summary>
+    <p data-hi="दवा का नाम, ब्रांड या साल्ट हिन्दी या अंग्रेज़ी में खोजें। उपलब्ध पैक की संख्या और कीमत देखने के लिए दवा चुनें। आप श्रेणी और उपलब्धता के हिसाब से भी सूची छाँट सकते हैं।">Search for the medicine, brand or salt in English or Hindi. You can also filter by category and availability. Select a result to see the pack count and price details.</p>
+  </details>
+  <details>
+    <summary><span data-hi="होम डिलीवरी का शुल्क कितना है?">How much does home delivery cost?</span><svg class="i"><use href="#plus"/></svg></summary>
+    <p id="delivery-policy"></p>
+    <a class="link" href="#delivery" data-hi="डिलीवरी शुल्क देखें">View delivery charges</a>
+  </details>
+  <details>
+    <summary><span data-hi="स्टॉक की सूची कितनी बार बदलती है?">How often is the stock list updated?</span><svg class="i"><use href="#plus"/></svg></summary>
+    <p data-hi="इस डेमो में एक हफ़्ते की नमूना सूची दी गई है। असली दुकान को हर हफ़्ते अपना स्टॉक अपडेट करना होगा। स्टॉक बीच में भी बदल सकता है।">This demo shows a single dated stock list. A working pharmacy would update its inventory each week. Availability may change between updates.</p>
+  </details>
+  <details>
+    <summary><span data-hi="PTR और PTC का क्या मतलब है?">What do PTR and PTC mean?</span><svg class="i"><use href="#plus"/></svg></summary>
+    <p data-hi="PTR वह कीमत है जो फ़ार्मेसी एक पैक खरीदने पर देती है। PTC वह कीमत है जो ग्राहक चुकाता है। दोनों कॉलम उन अस्पताल फ़ार्मेसियों के लिए उदाहरण हैं जहाँ भर्ती मरीज़ों के पास खरीद का व्यावहारिक विकल्प नहीं होता।">PTR is the price the pharmacy pays for a pack. PTC is the price the customer pays. Both columns illustrate the disclosure for hospital pharmacies where inpatients have no practical alternative for buying medicines.</p>
+    <a class="link" href="https://information.up.gov.in/admin/UploadDocument/OtherPress/compressed_3c9436ef-2fba-4503-9d72-81340ec9eba5.pdf#page=2" rel="noopener noreferrer" target="_blank" data-hi="उत्तर प्रदेश सरकार की प्रेस विज्ञप्ति (PDF)">UP government press release (PDF in Hindi)</a>
+  </details>
+</div>
+</section>
+</main>
+<footer>
+<div class="wrap">
+  <div class="row">
+    <a class="brand" href="#home"><img src="assets/ozas-blue.svg" width="36" height="36" alt=""><span>ozas<span> Pharmacy</span></span></a>
+    <div class="foot-links"><a href="#stock" data-hi="दवा सूची">Medicine stock</a><a href="#pharmacy" data-hi="दुकान का विवरण">Store details</a><button data-qr data-hi="स्टोर QR">Store QR</button></div>
+  </div>
+  <p data-hi="डेमो वेबसाइट • सभी लाइसेंस, स्टॉक, कीमतें और डिलीवरी शुल्क उदाहरण हैं। यहाँ कोई दवा नहीं बिकती।">Demo website • All licences, inventory, prices and delivery terms are illustrative. No medicines are sold here.</p>
+</div>
+</footer>
+<dialog id="qr-dialog" aria-labelledby="qr-title">
+  <div class="qr-body">
+    <button type="button" class="icon-btn dismiss" aria-label="Close QR code" data-label-hi="क्यूआर बंद करें"><svg class="i"><use href="#close"/></svg></button>
+    <div class="brand"><img src="assets/ozas-blue.svg" width="32" height="32" alt=""><span>ozas<span> Pharmacy</span></span></div>
+    <h2 id="qr-title" data-hi="दवा सूची के लिए स्कैन करें">Scan to check stock</h2>
+    <p data-hi="सिविल लाइन्स, बाँदा · डेमो वेबसाइट">Civil Lines, Banda · Demo website</p>
+    <img class="scannable" width="245" height="245" src="assets/counter-qr.svg" alt="QR code for the ozas Pharmacy demo website" data-alt-hi="ओजसफ़ार्मेसी की डेमो वेबसाइट का क्यूआर कोड">
+    <div class="qr-link"><a id="public-url" href="https://ozas-pharmacy-banda-demo.immenseforum256.chatgpt.site/">https://ozas-pharmacy-banda-demo.immenseforum256.chatgpt.site/</a><button id="copy" class="icon-btn" aria-label="Copy website link" data-label-hi="वेबसाइट का लिंक कॉपी करें"><svg class="i"><use href="#copy-icon"/></svg></button></div>
+    <div role="status" id="copy-state"></div>
+    <div class="qr-actions"><a href="assets/counter-qr.png" class="button light" download="ozas-Pharmacy-Demo-QR.png"><svg class="i"><use href="#download"/></svg><span data-hi="QR डाउनलोड">Save QR</span></a><button type="button" id="print" class="button"><svg class="i"><use href="#print-icon"/></svg><span data-hi="प्रिंट करें">Print sign</span></button></div>
+  </div>
+</dialog>
+</body>
+</html>
